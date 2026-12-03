@@ -1,211 +1,435 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CotizaSticker — Cotiza stickers exactos y sin perder material</title>
+  <title>CotizaSticker — La herramienta de cotización que sí funciona</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFFFF;
+      color: #1E293B;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .bg-hero-tenue {
+      background: linear-gradient(180deg, #F0F7FC 0%, #E6F2FA 100%);
+    }
+    .bg-seccion-tenue {
+      background-color: #F6FAFD;
+    }
+    .btn-azul-principal {
+      background-color: #2B8CBE;
+      color: #FFFFFF;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-azul-principal:hover {
+      background-color: #21739E;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(43, 140, 190, 0.35);
+    }
+    .btn-outline-azul {
+      border: 1.5px solid #2B8CBE;
+      color: #2B8CBE;
+      background-color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .btn-outline-azul:hover {
+      background-color: #F0F7FC;
+      transform: translateY(-1px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .anim-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .anim-float-delay {
+      animation: floatSlow 5.2s ease-in-out 1.2s infinite;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="antialiased pb-20 sm:pb-0">
 
-  <!-- Barra superior limpia -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="w-3.5 h-3.5 rounded-full bg-emerald-600 inline-block"></span>
+  <!-- CABECERA MINIMALISTA ESTILO EXPRESSVPN (Sin barra de menú distractiva) -->
+  <header class="bg-hero-tenue border-b border-sky-100/80">
+    <div class="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between">
+      <!-- Marca -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white shadow-sm border border-sky-200 flex items-center justify-center font-mono-tech font-bold text-sm text-[#2B8CBE]">
+          CS
+        </div>
         <span class="font-extrabold text-xl tracking-tight text-slate-900">CotizaSticker</span>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="https://cotizador-stickers-eta.vercel.app" target="_blank"
-           class="text-sm font-semibold text-slate-600 hover:text-emerald-700 transition">
-          Abrir App
-        </a>
+
+      <!-- Indicador limpio + CTA discreto en esquina superior derecha -->
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 bg-white/80 px-3 py-1.5 rounded-full border border-sky-100">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          Colombia · $ COP
+        </span>
         <a href="https://wa.me/573000000000?text=Hola,%20quiero%20probar%20CotizaSticker%20en%20mi%20taller" target="_blank"
-           class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
-          Escríbeme al WhatsApp
+           class="text-xs sm:text-sm font-bold text-[#2B8CBE] hover:text-[#1D6890] transition">
+          Probar demo hoy →
         </a>
+      </div>
+    </div>
+
+    <!-- HERO PRINCIPAL (2 Columnas: Promesa + Ilustración Dinámica) -->
+    <div class="max-w-6xl mx-auto px-5 pt-10 pb-16 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Columna Texto -->
+      <div class="lg:col-span-6 text-center lg:text-left">
+        <span class="inline-block bg-white text-[#2B8CBE] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs border border-sky-100 mb-5">
+          Software web para talleres de impresión y stickers
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+          El cotizador que <span class="text-[#2B8CBE]">sí funciona</span> en tu mostrador
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          Deja de perder dinero por rotar mal un pliego o tardarte respondiendo en WhatsApp. Calcula acomodo exacto, sangría al milímetro y precios en COP en menos de 30 segundos.
+        </p>
+
+        <!-- Botón Único Principal -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a href="https://wa.me/573000000000?text=Hola,%20quiero%20probar%20CotizaSticker%20en%20mi%20taller" target="_blank"
+             class="w-full sm:w-auto btn-azul-principal font-bold text-base px-8 py-4 rounded-full shadow-md text-center">
+            Prueba CotizaSticker hoy mismo →
+          </a>
+        </div>
+        <p class="mt-3 text-xs text-slate-500 font-medium">
+          14 días de prueba gratis · Sin instalaciones pesadas · Acceso inmediato
+        </p>
+      </div>
+
+      <!-- Columna Ilustración Vectorial Dinámica (Estilo ExpressVPN en tonos azul clarito y blanco) -->
+      <div class="lg:col-span-6 flex justify-center">
+        <div class="relative w-full max-w-md">
+          <!-- Tarjeta Principal Simulador Visual -->
+          <div class="bg-white rounded-3xl p-6 shadow-xl shadow-sky-900/5 border border-sky-100 anim-float">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-200"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#4B9CC1]"></span>
+                <span class="ml-2 text-xs font-mono-tech text-slate-400">Pliego 33 × 48 cm · 90° Óptimo</span>
+              </div>
+              <span class="text-[11px] font-bold bg-sky-50 text-[#2B8CBE] px-2.5 py-0.5 rounded-full">
+                88.4% Aprovechado
+              </span>
+            </div>
+
+            <!-- Grilla Ilustrada de Stickers en el Pliego -->
+            <div class="my-5 bg-[#F4F9FD] rounded-2xl p-4 border border-dashed border-sky-200">
+              <div class="grid grid-cols-5 gap-2.5">
+                <div class="aspect-square rounded-full bg-sky-200/80 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-[#4B9CC1]/25 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-sky-200/80 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-[#4B9CC1]/25 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-sky-200/80 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-[#4B9CC1]/25 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-sky-200/80 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-[#4B9CC1]/25 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-sky-200/80 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+                <div class="aspect-square rounded-full bg-[#4B9CC1]/25 border-2 border-white shadow-xs flex items-center justify-center text-[10px] font-bold text-[#2B8CBE]">6cm</div>
+              </div>
+            </div>
+
+            <!-- Resultado Instantáneo -->
+            <div class="flex items-center justify-between bg-slate-50 rounded-2xl p-3.5">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Total 150 Stickers</p>
+                <p class="text-xl font-extrabold text-slate-900 font-mono-tech">$38.500 COP</p>
+              </div>
+              <span class="bg-[#2B8CBE] text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+                Listo en 18 seg
+              </span>
+            </div>
+          </div>
+
+          <!-- Burbuja Flotante Superior Derecha -->
+          <div class="hidden sm:flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-2xl shadow-lg border border-sky-100 absolute -top-4 -right-4 anim-float-delay">
+            <span class="w-8 h-8 rounded-full bg-sky-100 text-[#2B8CBE] flex items-center justify-center font-bold text-sm">✓</span>
+            <div>
+              <p class="text-xs font-bold text-slate-800">Sangría 3 mm verificada</p>
+              <p class="text-[11px] text-slate-500">Cero filos blancos al cortar</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- BLOQUE 1: La promesa en una frase -->
-  <section class="max-w-5xl mx-auto px-4 pt-16 pb-14 text-center">
-    <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4 border border-emerald-200">
-      Para talleres de impresión, papelería y stickers en Colombia
-    </span>
-    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-3xl mx-auto">
-      Deja de perder plata y material por cotizar a ojo
-    </h1>
-    <p class="mt-5 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-      La aplicación web que calcula tu acomodo en pliego, la sangría exacta al milímetro y te arma la cotización lista para WhatsApp en menos de 30 segundos.
-    </p>
-    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="https://wa.me/573000000000?text=Hola,%20quiero%20probar%20CotizaSticker%20en%20mi%20taller" target="_blank"
-         class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-md transition">
-        Pedir demo gratis (14 días) por WhatsApp
-      </a>
-      <a href="https://cotizador-stickers-eta.vercel.app" target="_blank"
-         class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-800 font-semibold text-base px-8 py-4 rounded-2xl border border-slate-300 transition">
-        Probar cotizador en vivo
-      </a>
+  <!-- BLOQUES ALTERNADOS ESTILO EXPRESSVPN (3 Beneficios con Ilustraciones Limpias) -->
+  <section class="max-w-5xl mx-auto px-5 py-20 space-y-24">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">¿Por qué usar CotizaSticker en tu taller?</h2>
+      <p class="mt-3 text-slate-500 text-base">Diseñado para eliminar errores de corte en planta y agilizar cada venta en el mostrador.</p>
+    </div>
+
+    <!-- Fila 1: Ilustración Izquierda / Texto Derecha -->
+    <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+      <div class="bg-[#F4F9FD] rounded-3xl p-8 border border-sky-100 flex items-center justify-center">
+        <!-- Ilustración Multi-dispositivo (PC de Corte + Celular WhatsApp) -->
+        <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="25" width="210" height="135" rx="14" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+          <rect x="42" y="42" width="182" height="96" rx="8" fill="#E0F2FE"/>
+          <rect x="60" y="60" width="65" height="60" rx="6" fill="#FFFFFF"/>
+          <circle cx="80" cy="80" r="9" fill="#4B9CC1"/>
+          <circle cx="105" cy="80" r="9" fill="#7DD3FC"/>
+          <circle cx="80" cy="103" r="9" fill="#7DD3FC"/>
+          <circle cx="105" cy="103" r="9" fill="#4B9CC1"/>
+          <rect x="138" y="62" width="70" height="10" rx="5" fill="#2B8CBE"/>
+          <rect x="138" y="80" width="52" height="8" rx="4" fill="#7DD3FC"/>
+          <rect x="138" y="96" width="60" height="22" rx="6" fill="#FFFFFF"/>
+          <path d="M105 160H160L170 176H95L105 160Z" fill="#BAE6FD"/>
+          <!-- Smartphone superpuesto -->
+          <rect x="215" y="68" width="76" height="122" rx="14" fill="#FFFFFF" stroke="#2B8CBE" stroke-width="3"/>
+          <rect x="225" y="84" width="56" height="86" rx="8" fill="#F0F9FF"/>
+          <rect x="232" y="96" width="42" height="16" rx="6" fill="#2B8CBE"/>
+          <rect x="232" y="118" width="34" height="8" rx="4" fill="#BAE6FD"/>
+          <rect x="232" y="132" width="42" height="26" rx="6" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+          Úsalo en el PC de corte y en el celular de ventas
+        </h3>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          ¿Cuánta plata has perdido por demorarte 10 minutos respondiendo un mensaje? Abre CotizaSticker en el computador del taller para revisar el plano de corte, o desde tu teléfono para enviar cotizaciones exactas por WhatsApp en menos de 30 segundos.
+        </p>
+        <div class="mt-6">
+          <a href="https://cotizador-stickers-eta.vercel.app" target="_blank"
+             class="inline-block btn-outline-azul font-bold text-sm px-6 py-3 rounded-full">
+            Ver cotizador en vivo →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fila 2: Texto Izquierda / Ilustración Derecha -->
+    <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+      <div class="order-2 md:order-1">
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+          Ahorra láminas y metros de vinilo con plano 2D
+        </h3>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Un solo error de rotación o de sangría puede arruinar una lámina completa. Nuestro motor geométrico compara automáticamente orientación normal y rotada a 90°, aplica tu sangría milimétrica y te muestra el dibujo exacto antes de mandar a guillotina o plotter.
+        </p>
+        <div class="mt-6">
+          <a href="https://wa.me/573000000000?text=Hola,%20quiero%20ver%20como%20funciona%20el%20plano%202D%20de%20CotizaSticker" target="_blank"
+             class="inline-block btn-azul-principal font-bold text-sm px-6 py-3 rounded-full">
+            Solicitar demo personalizada
+          </a>
+        </div>
+      </div>
+      <div class="order-1 md:order-2 bg-[#F4F9FD] rounded-3xl p-8 border border-sky-100 flex items-center justify-center">
+        <!-- Ilustración Plano Geométrico y Ahorro -->
+        <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="45" y="25" width="230" height="160" rx="18" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+          <path d="M70 55H250" stroke="#E0F2FE" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M70 105H250" stroke="#E0F2FE" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M70 155H250" stroke="#E0F2FE" stroke-width="2" stroke-dasharray="6 6"/>
+          <rect x="78" y="42" width="46" height="46" rx="10" fill="#E0F2FE" stroke="#4B9CC1" stroke-width="2"/>
+          <rect x="137" y="42" width="46" height="46" rx="10" fill="#4B9CC1"/>
+          <rect x="196" y="42" width="46" height="46" rx="10" fill="#E0F2FE" stroke="#4B9CC1" stroke-width="2"/>
+          <rect x="78" y="102" width="46" height="46" rx="10" fill="#4B9CC1"/>
+          <rect x="137" y="102" width="46" height="46" rx="10" fill="#E0F2FE" stroke="#4B9CC1" stroke-width="2"/>
+          <rect x="196" y="102" width="46" height="46" rx="10" fill="#4B9CC1"/>
+          <circle cx="248" cy="158" r="24" fill="#2B8CBE"/>
+          <path d="M239 158L245 164L258 151" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Fila 3: Ilustración Izquierda / Texto Derecha -->
+    <div class="grid md:grid-cols-2 gap-12 items-center reveal">
+      <div class="bg-[#F4F9FD] rounded-3xl p-8 border border-sky-100 flex items-center justify-center">
+        <!-- Ilustración Rentabilidad y Catálogo Privado -->
+        <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="50" y="30" width="220" height="150" rx="18" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="3"/>
+          <rect x="74" y="115" width="28" height="42" rx="6" fill="#BAE6FD"/>
+          <rect x="116" y="92" width="28" height="65" rx="6" fill="#7DD3FC"/>
+          <rect x="158" y="72" width="28" height="85" rx="6" fill="#4B9CC1"/>
+          <rect x="200" y="48" width="28" height="109" rx="6" fill="#2B8CBE"/>
+          <path d="M74 96L122 76L168 58L214 38" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="214" cy="38" r="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="3"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+          Tus precios, márgenes e historial siempre protegidos
+        </h3>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Actualiza el costo de tus vinilos y papeles adhesivos en segundos. Cada taller cuenta con su espacio privado para guardar cotizaciones, consultar historial y apoyarse en el asesor automático para proteger la ganancia en cada pedido.
+        </p>
+        <div class="mt-6">
+          <a href="https://wa.me/573000000000?text=Hola,%20quiero%20activar%20mi%20prueba%20gratis%20de%20CotizaSticker" target="_blank"
+             class="inline-block btn-azul-principal font-bold text-sm px-6 py-3 rounded-full">
+            Empezar 14 días gratis
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- BLOQUE 2: El dolor con las palabras del cliente -->
-  <section class="bg-white border-y border-slate-200 py-14">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">
-        ¿Cuánta plata has perdido por rotar mal un pliego o demorarte respondiendo?
-      </h2>
-      <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
-        Sabemos cómo se trabaja en el mostrador: entre clientes pidiendo precios por WhatsApp, Excel desactualizados y afán en corte, un solo error de sangría o mala orientación hace perder láminas enteras y metros de vinilo. Y si tardas 10 minutos sacando cuentas en calculadora, el cliente ya le compró a otro taller.
+  <!-- BLOQUE DE PLANES TRANSPARENTES (Alineados 100% con Modelo de Cobro y Plan de Negocio) -->
+  <section class="bg-seccion-tenue border-y border-sky-100 py-20">
+    <div class="max-w-5xl mx-auto px-5 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#2B8CBE]">Planes B2B para Talleres</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900">Invierte menos de lo que cuesta una lámina perdida</h2>
+        <p class="mt-3 text-slate-600">Todos los planes incluyen <strong>14 días de prueba gratis</strong> y acompañamiento inicial para cargar tus materiales.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Plan Básico -->
+        <div class="bg-white rounded-3xl p-8 border border-sky-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-slate-900">Plan Básico</h3>
+              <span class="text-xs font-bold bg-sky-50 text-[#2B8CBE] px-3 py-1 rounded-full">Taller inicial</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-500">Para talleres que buscan cotizar rápido y eliminar errores de pliego.</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold text-slate-900 font-mono-tech">$85.900</span>
+              <span class="text-sm text-slate-500">/ mes COP</span>
+            </div>
+            <ul class="mt-7 space-y-3.5 text-sm text-slate-700">
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Hasta 2 usuarios del taller</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Cotizador 2D con sangría y plano SVG</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Catálogo de materiales e historial privado</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Resumen automático para WhatsApp</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Asesor IA (cupo de 150 consultas/mes)</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/573000000000?text=Hola,%20me%20interesa%20el%20Plan%20Basico%20de%20CotizaSticker" target="_blank"
+             class="mt-8 block text-center btn-outline-azul font-bold py-3.5 rounded-full">
+            Elegir Plan Básico
+          </a>
+        </div>
+
+        <!-- Plan Pro -->
+        <div class="bg-white rounded-3xl p-8 border-2 border-[#2B8CBE] shadow-lg shadow-sky-900/5 flex flex-col justify-between relative">
+          <span class="absolute -top-3.5 right-6 bg-[#2B8CBE] text-white text-xs font-bold px-3.5 py-1 rounded-full shadow-xs">
+            Más elegido
+          </span>
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-extrabold text-slate-900">Plan Pro</h3>
+              <span class="text-xs font-bold bg-sky-50 text-[#2B8CBE] px-3 py-1 rounded-full">Alto volumen</span>
+            </div>
+            <p class="mt-2 text-sm text-slate-500">Para talleres activos con equipo comercial y personalización de marca.</p>
+            <div class="mt-6 flex items-baseline gap-1.5">
+              <span class="text-4xl font-extrabold text-slate-900 font-mono-tech">$120.900</span>
+              <span class="text-sm text-slate-500">/ mes COP</span>
+            </div>
+            <ul class="mt-7 space-y-3.5 text-sm text-slate-700">
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Todo lo incluido en el Plan Básico</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Hasta 5 usuarios simultáneos</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Línea blanca con la identidad de tu taller</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Asesor IA ampliado (600 consultas/mes)</li>
+              <li class="flex items-center gap-2.5"><span class="text-[#2B8CBE] font-bold">✓</span> Soporte prioritario y carga inicial asistida</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/573000000000?text=Hola,%20me%20interesa%20el%20Plan%20Pro%20de%20CotizaSticker" target="_blank"
+             class="mt-8 block text-center btn-azul-principal font-bold py-3.5 rounded-full">
+            Probar Plan Pro gratis
+          </a>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-slate-500 mt-7">
+        Suscripción mensual por adelantado vía débito recurrente automático con tarjeta en Wompi (cuenta de cobro con RUT CIIU 6201 disponible para talleres jurídicos).
       </p>
     </div>
   </section>
 
-  <!-- BLOQUE 3: La solución en 3 beneficios -->
-  <section class="max-w-5xl mx-auto px-4 py-16">
-    <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Lo que gana tu taller desde el primer día</h2>
-    </div>
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">1</div>
-        <h3 class="text-lg font-bold text-slate-900">Ahorra sustrato y evita errores</h3>
-        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
-          Calcula automáticamente cuántas piezas caben por pliego (0° y 90°) con sangría milimétrica y visualiza el plano 2D antes de cortar un solo centímetro.
+  <!-- DOS COLUMNAS DE CONFIANZA INFERIORES (Idéntico al cierre de ExpressVPN) -->
+  <section class="max-w-5xl mx-auto px-5 py-20 reveal">
+    <div class="grid md:grid-cols-2 gap-10 divide-y md:divide-y-0 md:divide-x divide-sky-100">
+      <!-- Columna 1: Acompañamiento -->
+      <div class="pt-6 md:pt-0 md:pr-10 text-center md:text-left">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-[#2B8CBE] flex items-center justify-center mx-auto md:mx-0 mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900">Acompañamiento directo por WhatsApp</h3>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+          ¿Tienes dudas sobre cómo cargar tus pliegos de vinilo, papel adhesivo o acrílico? Te ayudamos paso a paso para dejar tu catálogo listo en minutos.
         </p>
+        <div class="mt-6">
+          <a href="https://wa.me/573000000000?text=Hola,%20necesito%20asesoria%20para%20mi%20taller%20en%20CotizaSticker" target="_blank"
+             class="inline-block btn-outline-azul font-bold text-sm px-6 py-2.5 rounded-full">
+            Contactar asesoría
+          </a>
+        </div>
       </div>
-      <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">2</div>
-        <h3 class="text-lg font-bold text-slate-900">Cierra ventas en menos de 30 segundos</h3>
-        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
-          Obtén costos, márgenes en pesos colombianos ($ COP) y genera el resumen listo para copiar y enviar por WhatsApp al instante.
-        </p>
-      </div>
-      <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center mb-4">3</div>
-        <h3 class="text-lg font-bold text-slate-900">Control total y tranquilidad operativa</h3>
-        <p class="mt-2 text-slate-600 text-sm leading-relaxed">
-          Actualiza tus precios de materiales en segundos, guarda el historial privado de tu taller y apóyate en tu asesor automático para optimizar pliegos.
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- BLOQUE 4: La prueba (Cómo funciona en 3 pasos) -->
-  <section class="bg-slate-100 border-y border-slate-200 py-16">
-    <div class="max-w-5xl mx-auto px-4">
-      <div class="text-center mb-12">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Así funciona en tu mostrador en 3 pasos</h2>
-        <p class="mt-2 text-slate-600">Sin instalar programas pesados: funciona en el PC de corte y en el celular de ventas.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-          <span class="text-xs font-bold text-emerald-700 uppercase">Paso 1</span>
-          <h3 class="text-base font-bold text-slate-900 mt-1">Ingresa medidas, material y sangría</h3>
-          <p class="mt-2 text-sm text-slate-600">Elige forma rectangular o circular, sustrato real de tu taller, margen de ganancia y cantidad.</p>
+      <!-- Columna 2: Garantía 14 días -->
+      <div class="pt-10 md:pt-0 md:pl-10 text-center md:text-left">
+        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-[#2B8CBE] flex items-center justify-center mx-auto md:mx-0 mb-5 font-mono-tech font-extrabold text-base">
+          14d
         </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-          <span class="text-xs font-bold text-emerald-700 uppercase">Paso 2</span>
-          <h3 class="text-base font-bold text-slate-900 mt-1">Valida el plano 2D y tus costos</h3>
-          <p class="mt-2 text-sm text-slate-600">Revisa el acomodo exacto en la lámina, el porcentaje de aprovechamiento y el precio unitario y total en COP.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-slate-200">
-          <span class="text-xs font-bold text-emerald-700 uppercase">Paso 3</span>
-          <h3 class="text-base font-bold text-slate-900 mt-1">Envía por WhatsApp y guarda</h3>
-          <p class="mt-2 text-sm text-slate-600">Copia el resumen comercial en un clic para tu cliente y conserva la cotización en tu historial privado.</p>
+        <h3 class="text-xl font-extrabold text-slate-900">14 días de prueba sin compromiso</h3>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+          Prueba CotizaSticker en la operación real de tu mostrador. Si no ahorras tiempo y material desde la primera semana, cancelas antes del cobro sin penalidades.
+        </p>
+        <div class="mt-6">
+          <a href="https://wa.me/573000000000?text=Hola,%20quiero%20activar%20los%2014%20dias%20gratis%20de%20CotizaSticker" target="_blank"
+             class="inline-block btn-azul-principal font-bold text-sm px-6 py-2.5 rounded-full">
+            Activar prueba gratis
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- BLOQUE 5: El precio (Alineado 100% con Modelo de Cobro y Plan de Negocio) -->
-  <section class="max-w-5xl mx-auto px-4 py-16">
-    <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Planes claros, sin letra menuda</h2>
-      <p class="mt-2 text-slate-600">Incluye <strong>14 días de prueba gratis</strong> y acompañamiento inicial para cargar tus materiales.</p>
-    </div>
-    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-      <!-- Plan Básico -->
-      <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-        <div>
-          <h3 class="text-xl font-bold text-slate-900">Plan Básico</h3>
-          <p class="text-sm text-slate-500 mt-1">Ideal para talleres pequeños que empiezan a estandarizar cotizaciones.</p>
-          <div class="mt-6 flex items-baseline gap-1">
-            <span class="text-4xl font-extrabold text-slate-900">$85.900</span>
-            <span class="text-slate-500 text-sm">/ mes (COP)</span>
-          </div>
-          <ul class="mt-6 space-y-3 text-sm text-slate-700">
-            <li>✓ Hasta 2 usuarios del taller</li>
-            <li>✓ Cotizador 2D con sangría y plano SVG</li>
-            <li>✓ Catálogo personalizado de materiales e historial</li>
-            <li>✓ Resumen rápido para WhatsApp</li>
-            <li>✓ Asesor IA con cupo de 150 consultas/mes</li>
-          </ul>
-        </div>
-        <a href="https://wa.me/573000000000?text=Hola,%20me%20interesa%20el%20Plan%20Basico%20de%20CotizaSticker" target="_blank"
-           class="mt-8 block text-center bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3.5 rounded-xl transition">
-          Empezar prueba gratis
+  <!-- PIE DE PÁGINA LIMPIO -->
+  <footer class="bg-[#0F293A] text-sky-200/80 py-8 text-center text-xs">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="font-semibold text-white">© 2026 CotizaSticker · Ana Catalina Zamora Gañan</p>
+      <p>
+        Producto en vivo:
+        <a href="https://cotizador-stickers-eta.vercel.app" target="_blank" class="text-sky-300 underline hover:text-white">
+          cotizador-stickers-eta.vercel.app
         </a>
-      </div>
-
-      <!-- Plan Pro -->
-      <div class="bg-white p-8 rounded-2xl border-2 border-emerald-600 shadow-md flex flex-col justify-between relative">
-        <span class="absolute -top-3 right-6 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-          Recomendado
-        </span>
-        <div>
-          <h3 class="text-xl font-bold text-slate-900">Plan Pro</h3>
-          <p class="text-sm text-slate-500 mt-1">Para talleres activos con mayor volumen y equipo de ventas/corte.</p>
-          <div class="mt-6 flex items-baseline gap-1">
-            <span class="text-4xl font-extrabold text-slate-900">$120.900</span>
-            <span class="text-slate-500 text-sm">/ mes (COP)</span>
-          </div>
-          <ul class="mt-6 space-y-3 text-sm text-slate-700">
-            <li>✓ Todo lo incluido en el Plan Básico</li>
-            <li>✓ Hasta 5 usuarios simultáneos</li>
-            <li>✓ Línea blanca (identidad visual de tu taller)</li>
-            <li>✓ Asesor IA ampliado con cupo de 600 consultas/mes</li>
-            <li>✓ Soporte prioritario en configuración inicial</li>
-          </ul>
-        </div>
-        <a href="https://wa.me/573000000000?text=Hola,%20me%20interesa%20el%20Plan%20Pro%20de%20CotizaSticker" target="_blank"
-           class="mt-8 block text-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition">
-          Solicitar demo Plan Pro
-        </a>
-      </div>
-    </div>
-    <p class="text-center text-xs text-slate-500 mt-6">
-      Suscripción mensual por adelantado vía débito recurrente automático con tarjeta en Wompi (cuenta de cobro con RUT CIIU 6201 disponible para talleres jurídicos).
-    </p>
-  </section>
-
-  <!-- BLOQUE 6: El botón final (Única acción) -->
-  <section class="bg-emerald-700 text-white py-16">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-extrabold">¿Listo para dejar de regalar material y tiempo?</h2>
-      <p class="mt-3 text-emerald-100 text-lg">
-        Escríbeme ahora mismo y activamos tus 14 días de prueba gratis con tus propios materiales.
       </p>
-      <div class="mt-8">
-        <a href="https://wa.me/573000000000?text=Hola,%20quiero%20activar%20mi%20prueba%20gratis%20de%20CotizaSticker" target="_blank"
-           class="inline-block bg-white text-emerald-800 hover:bg-emerald-50 font-extrabold text-base px-9 py-4 rounded-2xl shadow-lg transition">
-          Escríbeme al WhatsApp
-        </a>
-      </div>
     </div>
-  </section>
-
-  <!-- Pie de página -->
-  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
-    <p class="font-semibold text-white">CotizaSticker · Desarrollado por Ana Catalina Zamora Gañan · 2026</p>
-    <p class="mt-1">App en producción: <a href="https://cotizador-stickers-eta.vercel.app" class="text-emerald-400 underline">cotizador-stickers-eta.vercel.app</a></p>
   </footer>
 
+  <!-- BARRA FLOTANTE EXCLUSIVA PARA CELULARES (Optimización Smartphone estilo ExpressVPN) -->
+  <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-sky-100 p-3 sm:hidden z-50 shadow-lg">
+    <a href="https://wa.me/573000000000?text=Hola,%20quiero%20probar%20CotizaSticker%20en%20mi%20taller" target="_blank"
+       class="block w-full btn-azul-principal text-center font-bold text-sm py-3.5 rounded-full shadow-sm">
+      Escríbeme al WhatsApp · 14 días gratis
+    </a>
+  </div>
+
+  <!-- Animación suave al hacer scroll -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
