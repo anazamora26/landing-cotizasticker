@@ -437,4 +437,22 @@
   <!-- BARRA FLOTANTE EXCLUSIVA PARA CELULARES -->
   <div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-sky-100 p-3 sm:hidden z-50 shadow-lg">
     <a href="https://api.whatsapp.com/send?phone=573154259737&text=Hola%2C%20quiero%20probar%20CotizaSticker%20en%20mi%20taller" target="_blank"
-       class="block w-full btn-azul-principal text
+       class="block w-full btn-azul-principal text-center font-bold text-sm py-3.5 rounded-full shadow-sm">
+      Escríbeme al WhatsApp · 14 días gratis
+    </a>
+  </div>
+
+  <!-- Animación suave al hacer scroll -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
